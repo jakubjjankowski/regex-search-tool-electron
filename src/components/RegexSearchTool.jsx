@@ -208,7 +208,12 @@ const RegexSearchTool = () => {
         {/* Controls Section */}
         <div className="controls-section">
           <div className="control-group">
-            <label htmlFor="regex-pattern">Regex Pattern:</label>
+            <div className="control-label">
+              <label htmlFor="regex-pattern">Regex Pattern:</label>
+              <small className="help-text">
+                Common flags: g (global), i (case-insensitive), m (multiline), s (dotAll)
+              </small>
+            </div>
             <div className="regex-input-group">
               <input
                 id="regex-pattern"
@@ -228,13 +233,15 @@ const RegexSearchTool = () => {
                 title="Regex flags (e.g., g, i, m)"
               />
             </div>
-            <small className="help-text">
-              Common flags: g (global), i (case-insensitive), m (multiline), s (dotAll)
-            </small>
           </div>
 
           <div className="control-group">
-            <label htmlFor="output-format">Output Format:</label>
+            <div className="control-label">
+              <label htmlFor="output-format">Output Format:</label>
+              <small className="help-text">
+                Use: $& (full match), $1, $2... (groups), $` (before), $' (after), \n (newline), \t (tab)
+              </small>
+            </div>
             <input
               id="output-format"
               type="text"
@@ -243,9 +250,6 @@ const RegexSearchTool = () => {
               placeholder="e.g., $& or $1 - $2"
               className="input-field"
             />
-            <small className="help-text">
-              Use: $& (full match), $1, $2... (groups), $` (before), $' (after), \n (newline), \t (tab)
-            </small>
           </div>
 
           <button onClick={processRegex} className="btn btn-success btn-large">
